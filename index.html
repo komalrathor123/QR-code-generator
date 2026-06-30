@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generate professional QR codes for URLs, text, emails, phone numbers, Wi-Fi, SMS, location, and contact cards."
+    />
+    <title>QR Code Generator</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfolio-Ready Project</p>
+          <h1>QR Code Generator</h1>
+          <p class="hero-description">
+            Create modern, customizable QR codes for websites, text, contacts,
+            Wi-Fi, maps, and more in seconds.
+          </p>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+          <span class="toggle-icon">🌙</span>
+          <span class="toggle-text">Dark Mode</span>
+        </button>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="section-heading">
+            <h2 id="form-heading">Create Your QR</h2>
+            <p>Customize the data, colors, size, and generate instantly.</p>
+          </div>
+
+          <form id="qr-form" novalidate>
+            <div class="field-group">
+              <label for="qr-type">QR Type</label>
+              <select id="qr-type" name="qr-type">
+                <option value="url">Website URL</option>
+                <option value="text">Plain Text</option>
+                <option value="email">Email Address</option>
+                <option value="phone">Phone Number</option>
+                <option value="sms">SMS</option>
+                <option value="wifi">Wi-Fi Credentials</option>
+                <option value="location">Google Maps Location</option>
+                <option value="vcard">Contact Information (vCard)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label id="main-input-label" for="data-input">Enter your data</label>
+              <textarea id="data-input" name="data-input" rows="4" maxlength="500" autocomplete="off" spellcheck="true" aria-describedby="char-counter helper-text"></textarea>
+              <div class="field-meta">
+                <span id="char-counter" aria-live="polite">0 / 500</span>
+                <span id="helper-text" class="helper-text">Enter a web address, text, or other supported value.</span>
+              </div>
+            </div>
+
+            <div id="wifi-fields" class="subfields" hidden>
+              <div class="field-group">
+                <label for="wifi-ssid">Wi-Fi Name (SSID)</label>
+                <input id="wifi-ssid" name="wifi-ssid" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="wifi-password">Password</label>
+                <input id="wifi-password" name="wifi-password" type="password" />
+              </div>
+              <div class="field-group">
+                <label for="wifi-encryption">Security Type</label>
+                <select id="wifi-encryption" name="wifi-encryption">
+                  <option value="WPA">WPA/WPA2</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">No Password</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="sms-fields" class="subfields" hidden>
+              <div class="field-group">
+                <label for="sms-phone">Phone Number</label>
+                <input id="sms-phone" name="sms-phone" type="tel" />
+              </div>
+              <div class="field-group">
+                <label for="sms-body">Message</label>
+                <textarea id="sms-body" name="sms-body" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div id="vcard-fields" class="subfields" hidden>
+              <div class="field-group">
+                <label for="vcard-name">Full Name</label>
+                <input id="vcard-name" name="vcard-name" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="vcard-phone">Phone</label>
+                <input id="vcard-phone" name="vcard-phone" type="tel" />
+              </div>
+              <div class="field-group">
+                <label for="vcard-email">Email</label>
+                <input id="vcard-email" name="vcard-email" type="email" />
+              </div>
+              <div class="field-group">
+                <label for="vcard-org">Organization</label>
+                <input id="vcard-org" name="vcard-org" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="vcard-note">Notes</label>
+                <textarea id="vcard-note" name="vcard-note" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="size">QR Size</label>
+                <select id="size" name="size">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="foreground-color">Foreground</label>
+                <input id="foreground-color" name="foreground-color" type="color" value="#111827" />
+              </div>
+              <div class="field-group">
+                <label for="background-color">Background</label>
+                <input id="background-color" name="background-color" type="color" value="#ffffff" />
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button class="btn btn-primary" id="generate-btn" type="submit">Generate QR</button>
+              <button class="btn btn-secondary" id="clear-btn" type="button">Clear</button>
+            </div>
+
+            <div class="button-row secondary-row">
+              <button class="btn btn-outline" id="download-png-btn" type="button">Download PNG</button>
+              <button class="btn btn-outline" id="download-jpg-btn" type="button">Download JPG</button>
+              <button class="btn btn-outline" id="copy-data-btn" type="button">Copy Data</button>
+            </div>
+
+            <div class="button-row secondary-row">
+              <button class="btn btn-outline" id="copy-image-btn" type="button">Copy QR Image</button>
+              <button class="btn btn-outline" id="print-btn" type="button">Print</button>
+            </div>
+          </form>
+
+          <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel preview-panel" aria-labelledby="preview-heading">
+          <div class="section-heading">
+            <h2 id="preview-heading">Live Preview</h2>
+            <p>Your generated QR code will appear here.</p>
+          </div>
+
+          <div class="preview-card">
+            <div id="qr-preview" class="qr-preview" aria-live="polite"></div>
+            <div id="loading-overlay" class="loading-overlay" hidden>
+              <div class="spinner" aria-label="Generating QR code"></div>
+            </div>
+          </div>
+
+          <div class="history-section">
+            <div class="history-header">
+              <h3>Recent History</h3>
+              <input id="history-search" type="search" placeholder="Search history" aria-label="Search history" />
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="assertive"></div>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS, JavaScript, and QRCode.js</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
